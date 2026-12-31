@@ -347,13 +347,8 @@
             <div class="md:col-span-7">
                 <form id="contact-form" action="https://formspree.io/f/mrpkdrdd" method="POST" class="p-6 sm:p-8 rounded-3xl bg-white border border-blush-200/80 shadow-soft space-y-4">
                     <div>
-                        <label for="email" class="block text-xs font-bold uppercase tracking-wider text-rose-900/70 mb-1.5">Tu correo electrónico</label>
+                        <label for="email" class="block text-xs font-bold uppercase tracking-wider text-rose-900/70 mb-1.5">Correo</label>
                         <input type="email" id="email" name="email" required placeholder="camila@correo.com"
-                               class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-blush-200 text-rose-950 placeholder-rose-300 focus:outline-none focus:border-blush-400 focus:bg-white transition-all text-sm font-medium">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-xs font-bold uppercase tracking-wider text-rose-900/70 mb-1.5">Tu correo o @usuario</label>
-                        <input type="text" id="email" name="email" required placeholder="camila@correo.com o @tuinstagram"
                                class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-blush-200 text-rose-950 placeholder-rose-300 focus:outline-none focus:border-blush-400 focus:bg-white transition-all text-sm font-medium">
                     </div>
                     <div>
@@ -420,18 +415,18 @@
 
     <script>
         // Agrega aquí tus fotos cuando las subas a la carpeta `fotos/` o usa URLs directas.
+        // Solo necesitas `category` ("gastronomia" | "animales" | "paisajes" | "personas") y `src`!
         // Ejemplo:
-        // {
-        //     id: 1,
-        //     title: "Café en la tarde",
-        //     category: "gastronomia", // "gastronomia" | "animales" | "paisajes" | "personas"
-        //     categoryLabel: "Gastronomía",
-        //     desc: "Luz natural y detalles.",
-        //     location: "@beelennhs",
-        //     camera: "Luz natural",
-        //     src: "fotos/cafe.jpg"
-        // }
+        // { id: 1, category: "gastronomia", src: "fotos/1.jpg" },
+        // { id: 2, category: "paisajes", src: "fotos/2.jpg" }
         const photos = [];
+
+        const categoryLabels = {
+            gastronomia: 'Gastronomía',
+            animales: 'Animales',
+            paisajes: 'Paisajes',
+            personas: 'Personas'
+        };
 
         let currentFilter = 'todas';
         let filteredPhotos = [];
@@ -540,12 +535,12 @@
                 card.innerHTML = `
                     <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-blush-50 group">
                         <img src="${photo.src}"
-                             alt="${photo.title}"
+                             alt="${categoryLabels[photo.category] || photo.category}"
                              loading="lazy"
                              onerror="this.closest('article').remove(); if (!document.querySelector('#gallery-grid article')) showEmptyGallery('vacio');"
                              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-rose-950 text-[11px] font-bold shadow-sm">
-                            ${photo.categoryLabel || photo.category}
+                            ${categoryLabels[photo.category] || photo.categoryLabel || photo.category}
                         </span>
                         <button onclick="toggleLike(${photo.id}, event)"
                                 aria-label="Me gusta"
@@ -554,10 +549,7 @@
                         </button>
                     </div>
                     <div class="pt-3.5 px-1 flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold text-rose-950 leading-tight">${photo.title}</h3>
-                            <p class="text-xs text-rose-900/60 font-medium mt-0.5 truncate max-w-[210px]">${photo.location || '@beelennhs'}</p>
-                        </div>
+                        <span class="text-xs font-bold text-rose-900/70">${categoryLabels[photo.category] || photo.categoryLabel || photo.category}</span>
                         <span class="text-xs font-bold text-blush-500 bg-blush-50 px-2.5 py-1 rounded-full">Ver</span>
                     </div>
                 `;
@@ -644,11 +636,12 @@
         function updateLightboxContent() {
             const photo = filteredPhotos[currentLightboxIndex];
             if (!photo) return;
+            const label = categoryLabels[photo.category] || photo.categoryLabel || photo.category;
             lightboxImg.src = photo.src;
-            lightboxImg.alt = photo.title;
-            lightboxTitle.textContent = photo.title;
-            lightboxCategory.textContent = photo.categoryLabel;
-            lightboxDesc.textContent = photo.desc;
+            lightboxImg.alt = label;
+            lightboxTitle.textContent = label;
+            lightboxCategory.textContent = 'Categoría';
+            lightboxDesc.textContent = photo.desc || '';
             lightboxLocation.textContent = photo.location || '@beelennhs';
             lightboxCamera.textContent = photo.camera || 'Luz natural';
             updateLightboxLikeUI();
