@@ -130,12 +130,6 @@
                 <a href="#galeria" class="text-sm font-semibold text-rose-900/75 hover:text-blush-500 transition-colors">Galería</a>
                 <a href="#sobre-mi" class="text-sm font-semibold text-rose-900/75 hover:text-blush-500 transition-colors">Sobre mí</a>
                 <a href="#contacto" class="text-sm font-semibold text-rose-900/75 hover:text-blush-500 transition-colors">Contacto</a>
-
-                <div class="h-4 w-px bg-blush-200"></div>
-
-                <button onclick="openPublishModal()" class="text-xs font-bold px-4 py-2 rounded-full bg-blush-500 text-white hover:bg-blush-600 transition-all flex items-center gap-1.5 shadow-sm">
-                    <span>Publicar gratis</span>
-                </button>
             </nav>
 
             <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full text-rose-800 hover:bg-blush-100 focus:outline-none" aria-label="Abrir menú">
@@ -150,11 +144,6 @@
             <a href="#galeria" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-rose-900 hover:bg-blush-50">Galería</a>
             <a href="#sobre-mi" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-rose-900 hover:bg-blush-50">Sobre mí</a>
             <a href="#contacto" class="block px-4 py-2.5 rounded-2xl text-sm font-semibold text-rose-900 hover:bg-blush-50">Contacto</a>
-            <div class="pt-2 border-t border-blush-100">
-                <button onclick="openPublishModal(); toggleMobileMenu();" class="w-full py-2.5 rounded-2xl bg-blush-500 text-white font-bold text-sm">
-                    Publicar gratis
-                </button>
-            </div>
         </div>
     </header>
 
@@ -324,10 +313,6 @@
                         ¡Usuario @beelennhs copiado! ✨
                     </p>
                 </div>
-
-                <button onclick="openPublishModal()" class="w-full p-4 rounded-3xl bg-gradient-to-r from-blush-100 to-lavender-100 border border-blush-200 text-rose-950 hover:shadow-md transition-all text-sm font-bold flex items-center justify-center gap-2">
-                    <span>Guía: Publicar gratis</span>
-                </button>
             </div>
 
             <div class="md:col-span-7">
@@ -371,7 +356,7 @@
             <div class="flex items-center gap-5">
                 <a href="#inicio" class="hover:text-blush-500 transition-colors">Inicio</a>
                 <a href="#galeria" class="hover:text-blush-500 transition-colors">Galería</a>
-                <button onclick="openPublishModal()" class="hover:text-blush-500 transition-colors">Publicar gratis</button>
+                <a href="#contacto" class="hover:text-blush-500 transition-colors">Contacto</a>
             </div>
         </div>
     </footer>
@@ -404,34 +389,6 @@
                         <span id="lightbox-like-text">Me gusta</span>
                     </button>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 2: PUBLICAR GRATIS -->
-    <div id="publish-modal" class="fixed inset-0 z-50 hidden bg-rose-950/70 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
-        <div class="bg-white border border-blush-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closePublishModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush-50 text-rose-900 hover:bg-blush-500 hover:text-white transition-colors flex items-center justify-center font-bold">✕</button>
-
-            <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-600 text-xs font-bold mb-2">Guía rápida</span>
-            <h3 class="text-2xl sm:text-3xl font-serif font-bold text-rose-950 mb-2">Publicar gratis</h3>
-            <p class="text-sm text-rose-900/75 font-medium mb-5">Tu enlace en GitHub Pages será <strong>https://belennhs.github.io/portafolio/</strong>.</p>
-
-            <div class="space-y-3.5 text-sm text-rose-900/85">
-                <div class="p-4 rounded-2xl bg-cream-100 border border-blush-200">
-                    <p class="font-bold text-rose-950 mb-1">GitHub Pages + carpeta fotos/</p>
-                    <p class="text-xs leading-relaxed">
-                        1. En tu repo <strong>belennhs/portafolio</strong>, crea o sube tus imágenes dentro de la carpeta <code class="bg-white px-1.5 py-0.5 rounded font-bold">fotos/</code> (ej: <code class="bg-white px-1.5 py-0.5 rounded font-bold">fotos/cafe.jpg</code>).<br>
-                        2. Agrega cada foto en el arreglo <code class="bg-white px-1.5 py-0.5 rounded font-bold">photos</code> de <code class="bg-white px-1.5 py-0.5 rounded font-bold">index.html</code>.<br>
-                        3. En <strong>Settings → Pages</strong>, mantén rama <strong>main</strong> y carpeta <strong>/ (root)</strong>.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-6 flex justify-end">
-                <button onclick="closePublishModal()" class="px-6 py-2.5 rounded-full bg-blush-500 text-white text-sm font-bold hover:bg-blush-600 transition-colors">
-                    Listo
-                </button>
             </div>
         </div>
     </div>
@@ -521,8 +478,8 @@
             } else {
                 emptyGalleryIcon.textContent = '📸';
                 emptyGalleryTitle.textContent = 'Aún no hay fotos subidas';
-                emptyGalleryDesc.innerHTML = 'Sube tus imágenes a la carpeta <code class="bg-blush-50 px-1.5 py-0.5 rounded font-bold text-blush-600">fotos/</code> en tu repositorio de GitHub y agrégalas en el arreglo <code class="bg-blush-50 px-1.5 py-0.5 rounded font-bold text-blush-600">photos</code> dentro de <code class="bg-blush-50 px-1.5 py-0.5 rounded font-bold text-blush-600">index.html</code>.';
-                emptyGalleryCta.innerHTML = `<button onclick="openPublishModal()" class="px-6 py-2.5 rounded-full bg-blush-500 text-white text-sm font-bold hover:bg-blush-600 transition-colors">Ver guía de subida</button>`;
+                emptyGalleryDesc.innerHTML = 'Pronto compartiré mis fotografías aquí.';
+                emptyGalleryCta.innerHTML = '';
             }
         }
 
@@ -687,30 +644,12 @@
         document.getElementById('lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); prevPhoto(); });
         lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-        // Modal Publicar
-        const publishModal = document.getElementById('publish-modal');
-        function openPublishModal() {
-            publishModal.classList.remove('hidden');
-            setTimeout(() => publishModal.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
-        }
-        function closePublishModal() {
-            publishModal.classList.add('opacity-0');
-            setTimeout(() => {
-                publishModal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-        publishModal.addEventListener('click', (e) => { if (e.target === publishModal) closePublishModal(); });
-
         // Teclado
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('hidden')) {
                 if (e.key === 'Escape') closeLightbox();
                 if (e.key === 'ArrowRight') nextPhoto();
                 if (e.key === 'ArrowLeft') prevPhoto();
-            } else if (!publishModal.classList.contains('hidden') && e.key === 'Escape') {
-                closePublishModal();
             }
         });
 
